@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailUtsav 2027 Registration</title>
+<meta name="claude:search" content="Colorful 3-step registration page for RetailUtsav 2027, Bhavan's College's retail fest: Your Details, Select Events, Payment. Pitch Arena and Brain Link are team-of-2; AdVenture is team of 3 to 5; Eco-Innovate is individual. Pays via a UPI QR pre-filled with the amount, then sends the registration to each event head's WhatsApp number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --purple:#7c3aed;
+    --purple-dark:#5b21b6;
+    --pink:#ec4899;
+    --orange:#fb923c;
+    --yellow:#fde047;
+    --teal:#14b8a6;
+    --lime:#84cc16;
+    --ink:#000000;
+    --bg:#fdf3ff;
+    --card:#ffffff;
+    --border:#ecd9f7;
+    --muted:#3a3a3a;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, #fde6ff 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, #e0f7ff 0%, transparent 40%),
+      var(--bg);
+    color:var(--ink);
+  }
+  h1,h2,.event-title,.logo{font-family:'Baloo 2',cursive;}
+
+  .hero{
+    position:relative;
+    background:linear-gradient(120deg,var(--purple) 0%,var(--pink) 55%,var(--orange) 100%);
+    color:#fff;
+    padding:36px 20px 50px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+  }
+  .hero::before{width:220px;height:220px;top:-100px;left:-60px;}
+  .hero::after{width:160px;height:160px;bottom:-80px;right:-40px;background:rgba(255,255,255,0.12);}
+  .hero-inner{position:relative;z-index:1;}
+  .confetti{font-size:1.4rem;letter-spacing:10px;opacity:0.9;margin-bottom:4px;}
+  .hero h1{
+    margin:0;
+    font-size:2.4rem;
+    letter-spacing:1px;
+    font-weight:800;
+    text-shadow:0 3px 0 rgba(0,0,0,0.12);
+  }
+  .hero p.sub{
+    margin:8px 0 0;
+    font-size:0.95rem;
+    font-weight:700;
+    opacity:0.96;
+  }
+  .hero p.tag{
+    margin:12px auto 0;
+    max-width:560px;
+    font-size:0.88rem;
+    opacity:0.95;
+  }
+  .hero .meta{
+    margin-top:16px;
+    font-size:0.82rem;
+    font-weight:700;
+    background:rgba(255,255,255,0.22);
+    display:inline-block;
+    padding:7px 18px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.4);
+  }
+
+  .steps{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    max-width:760px;
+    margin:-22px auto 0;
+    padding:0 16px;
+    position:relative;
+    z-index:2;
+  }
+  .step{
+    flex:1;
+    text-align:center;
+    background:#fff;
+    border:2px solid var(--border);
+    padding:10px 6px;
+    font-size:0.78rem;
+    font-weight:800;
+    color:#b3a3c4;
+  }
+  .step:first-child{border-radius:14px 0 0 14px;}
+  .step:last-child{border-radius:0 14px 14px 0;}
+  .step.active{background:linear-gradient(120deg,var(--purple),var(--pink));color:#fff;border-color:transparent;}
+  .step.done{background:#f3e8ff;color:var(--purple-dark);}
+  .step .num{display:block;font-size:1rem;}
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto 60px;
+    padding:18px 16px 0;
+  }
+  .page{animation:fadeIn .2s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .card{
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:20px;
+    padding:24px 22px;
+    margin-bottom:20px;
+    box-shadow:0 8px 24px rgba(124,58,237,0.08);
+  }
+  .card h2{
+    font-size:1.2rem;
+    color:var(--purple-dark);
+    margin:0 0 16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2::after{
+    content:"";
+    flex:1;
+    height:3px;
+    background:linear-gradient(90deg,var(--pink),var(--orange),transparent);
+    border-radius:3px;
+  }
+  label{
+    display:block;
+    font-size:0.85rem;
+    font-weight:700;
+    margin:12px 0 5px;
+    color:var(--ink);
+  }
+  input[type=text],input[type=tel],input[type=email],input[type=number]{
+    width:100%;
+    padding:11px 13px;
+    border:2px solid var(--border);
+    border-radius:10px;
+    font-size:0.95rem;
+    font-family:inherit;
+    background:#fffdff;
+    color:var(--ink);
+  }
+  input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,0.15);}
+  .hint{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+
+  .event{
+    border:2px solid var(--border);
+    border-left:8px solid var(--accent, var(--purple));
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    transition:transform .15s, box-shadow .15s, background .15s;
+    background:#fff;
+  }
+  .event.checked{background:var(--accent-bg,#f5f0ff);box-shadow:0 6px 18px rgba(124,58,237,0.12);transform:translateY(-2px);}
+  .event[data-event="pitch"]{--accent:#7c3aed;--accent-bg:#f5f0ff;}
+  .event[data-event="brain"]{--accent:#14b8a6;--accent-bg:#edfcf9;}
+  .event[data-event="eco"]{--accent:#84cc16;--accent-bg:#f6fde8;}
+  .event[data-event="ad"]{--accent:#ec4899;--accent-bg:#fef0f7;}
+
+  .event-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+  }
+  .badge{
+    font-size:1.5rem;
+    width:42px;height:42px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent-bg,#f5f0ff);
+    border-radius:12px;
+    flex-shrink:0;
+    pointer-events:none;
+  }
+  .event-head input[type=checkbox]{width:22px;height:22px;flex-shrink:0;cursor:pointer;accent-color:var(--accent,var(--purple));}
+  .event-info{flex:1;pointer-events:none;}
+  .event-title{font-weight:800;color:var(--ink);font-size:1.05rem;}
+  .event-sub{font-size:0.82rem;color:var(--ink);font-weight:700;margin-top:1px;}
+  .event-meta{font-size:0.78rem;color:var(--muted);margin-top:4px;}
+  .event-fee-tag{font-weight:800;color:var(--ink);font-size:0.95rem;white-space:nowrap;pointer-events:none;}
+
+  .partner-box{display:none;margin-top:14px;padding-top:14px;border-top:2px dashed var(--border);}
+  .event.checked .partner-box{display:block;}
+  .partner-box .ptitle{font-size:0.85rem;font-weight:800;color:var(--accent,var(--purple));margin-bottom:6px;}
+
+  .summary{
+    background:linear-gradient(135deg,#1a1a1a,#3a2a5c);
+    color:#fff;
+    border-radius:20px;
+    padding:20px 22px;
+    margin-bottom:20px;
+    box-shadow:0 8px 24px rgba(36,27,58,0.3);
+  }
+  .summary h2{color:#fff;}
+  .summary h2::after{background:linear-gradient(90deg,var(--yellow),var(--orange),transparent);}
+  .sum-line{display:flex;justify-content:space-between;font-size:0.9rem;padding:5px 0;color:#eaeaea;}
+  .sum-total{
+    display:flex;justify-content:space-between;
+    font-size:1.5rem;font-weight:800;
+    border-top:2px solid rgba(255,255,255,0.2);
+    margin-top:10px;padding-top:12px;
+    color:#fff;
+  }
+  .sum-total span.amt{color:var(--yellow);}
+
+  .btn-row{display:flex;gap:10px;margin-top:8px;}
+  button.primary, button.secondary{
+    flex:1;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:1.05rem;
+    font-weight:800;
+    font-family:'Baloo 2',cursive;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    transition:transform .1s;
+  }
+  button.primary{
+    background:linear-gradient(120deg,var(--pink),var(--orange));
+    color:#fff;
+    box-shadow:0 6px 16px rgba(236,72,153,0.35);
+  }
+  button.primary:disabled{background:#e4d5ef;box-shadow:none;cursor:not-allowed;color:#a899b8;}
+  button.primary:hover:not(:disabled){transform:translateY(-2px);}
+  button.secondary{
+    background:#fff;
+    color:var(--purple-dark);
+    border:2px solid var(--border);
+    flex:0 0 120px;
+  }
+  button.secondary:hover{border-color:var(--purple);}
+
+  .error-box{
+    background:#fff0f0;color:#c0255c;border:2px solid #ffc2d9;
+    padding:12px 16px;border-radius:12px;font-size:0.85rem;margin-bottom:16px;display:none;font-weight:600;
+  }
+
+  .pay-card{text-align:center;}
+  .modal-amt{font-size:2.2rem;font-weight:800;background:linear-gradient(120deg,var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 2px;font-family:'Baloo 2',cursive;}
+  .modal-sub{font-size:0.82rem;color:var(--muted);margin-bottom:14px;}
+  .breakdown{text-align:left;font-size:0.85rem;background:#faf5ff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px;color:var(--ink);}
+  .breakdown div{display:flex;justify-content:space-between;padding:3px 0;}
+  #qrcode{display:flex;justify-content:center;margin:10px 0;padding:10px;background:#fff;border-radius:12px;}
+  #qrcode canvas,#qrcode img{border-radius:8px;}
+  .payee{font-size:0.85rem;color:var(--muted);margin-bottom:14px;}
+  .payee b{color:var(--ink);}
+  a.upi-btn{
+    display:block;background:linear-gradient(120deg,var(--teal),#059669);color:#fff;text-decoration:none;
+    padding:14px;border-radius:12px;font-weight:800;margin-bottom:10px;font-family:'Baloo 2',cursive;
+    box-shadow:0 5px 14px rgba(20,184,166,0.35);
+  }
+  a.upi-btn:hover{transform:translateY(-1px);}
+  .divider{font-size:0.75rem;color:var(--muted);margin:14px 0 10px;}
+  .confirm-note{font-size:0.82rem;color:var(--ink);margin:10px 0 8px;font-weight:700;text-align:left;}
+  .send-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+  .send-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border:2px solid var(--border);border-radius:12px;padding:10px 12px;
+    background:#fff;
+  }
+  .send-row .srname{font-size:0.85rem;font-weight:700;color:var(--ink);text-align:left;}
+  .send-row .sramt{font-size:0.75rem;color:var(--muted);}
+  .send-row button{
+    padding:9px 14px;border-radius:10px;border:none;
+    background:var(--purple);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;flex-shrink:0;
+  }
+  .send-row button.done{background:#059669;}
+  .main-email-btn{
+    width:100%;padding:11px;border-radius:12px;border:2px solid var(--border);
+    background:#fff;font-weight:700;font-size:0.85rem;cursor:pointer;margin-top:4px;
+  }
+  .main-email-btn.done{background:#ecfdf5;border-color:var(--teal);color:#047857;}
+  footer{text-align:center;font-size:0.78rem;color:var(--muted);padding:10px 20px 30px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="confetti">🛍️ 🎉 🛒 🎊 🏆</div>
+    <h1>RETAILUTSAV 2027</h1>
+    <p class="sub">BRM Departmental Annual Fest · Bhavan's College (Autonomous), Andheri West</p>
+    <p class="tag">Where Retail Meets Creativity, Business &amp; Sustainability. Connecting Innovation, Brands &amp; Future Retail Leaders.</p>
+    <div class="meta">📅 12 January 2027 &nbsp;·&nbsp; 💸 ₹20 per person, per event</div>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="step active" id="tab1"><span class="num">1</span>Your Details</div>
+  <div class="step" id="tab2"><span class="num">2</span>Select Events</div>
+  <div class="step" id="tab3"><span class="num">3</span>Payment</div>
+</div>
+
+<div class="wrap">
+
+  <div class="error-box" id="errBox"></div>
+
+  <!-- PAGE 1: YOUR DETAILS -->
+  <div class="page" id="page1">
+    <div class="card">
+      <h2>🙋 Your Details</h2>
+      <label for="leaderName">Full Name *</label>
+      <input type="text" id="leaderName" placeholder="Your full name">
+
+      <label for="leaderClassName">Class *</label>
+      <input type="text" id="leaderClassName" placeholder="e.g. FYBMS">
+
+      <label for="leaderDivision">Division *</label>
+      <input type="text" id="leaderDivision" placeholder="e.g. A">
+
+      <label for="leaderRoll">Roll No. *</label>
+      <input type="text" id="leaderRoll" placeholder="e.g. 23">
+
+      <label for="leaderMobile">Mobile Number *</label>
+      <input type="tel" id="leaderMobile" placeholder="10-digit mobile number">
+
+      <label for="leaderEmail">Email Address *</label>
+      <input type="email" id="leaderEmail" placeholder="you@example.com">
+    </div>
+    <button class="primary" style="width:100%;" onclick="goToPage2()">Continue to Events →</button>
+  </div>
+
+  <!-- PAGE 2: SELECT EVENTS -->
+  <div class="page" id="page2" style="display:none;">
+    <div class="card">
+      <h2>🎯 Select Your Events</h2>
+
+      <div class="event" data-event="pitch">
+        <div class="event-head" onclick="rowClick('pitch', event)">
+          <input type="checkbox" id="chk-pitch" onchange="onEventChange('pitch')">
+          <div class="badge">🦈</div>
+          <div class="event-info">
+            <div class="event-title">Pitch Arena — Retail Shark Tank</div>
+            <div class="event-sub">Team of 2 · ₹20/person</div>
+            <div class="event-meta">10:00–11:00 AM · SFC Auditorium – PS-406</div>
+          </div>
+          <div class="event-fee-tag">₹40</div>
+        </div>
+        <div class="partner-box">
+          <div class="ptitle">👥 Who is your partner for this event?</div>
+          <label style="margin:6px 0 4px;">Partner's Full Name</label>
+          <input type="text" id="p-pitch-name" placeholder="Partner's full name">
+          <label style="margin:6px 0 4px;">Partner's Class</label>
+          <input type="text" id="p-pitch-classname" placeholder="e.g. FYBMS">
+          <label style="margin:6px 0 4px;">Partner's Division</label>
+          <input type="text" id="p-pitch-division" placeholder="e.g. B">
+          <label style="margin:6px 0 4px;">Partner's Roll No.</label>
+          <input type="text" id="p-pitch-roll" placeholder="e.g. 45">
+          <label style="margin:6px 0 4px;">Partner's Mobile Number</label>
+          <input type="tel" id="p-pitch-mobile" placeholder="10-digit mobile number">
+        </div>
+      </div>
+
+      <div class="event" data-event="brain">
+        <div class="event-head" onclick="rowClick('brain', event)">
+          <input type="checkbox" id="chk-brain" onchange="onEventChange('brain')">
+          <div class="badge">🧠</div>
+          <div class="event-info">
+            <div class="event-title">Brain Link — Live Quiz</div>
+            <div class="event-sub">Team of 2 · ₹20/person</div>
+            <div class="event-meta">11:00 AM–12:00 PM · SFC Auditorium – PS-406</div>
+          </div>
+          <div class="event-fee-tag">₹40</div>
+        </div>
+        <div class="partner-box">
+          <div class="ptitle">👥 Who is your partner for this event?</div>
+          <label style="margin:6px 0 4px;">Partner's Full Name</label>
+          <input type="text" id="p-brain-name" placeholder="Partner's full name">
+          <label style="margin:6px 0 4px;">Partner's Class</label>
+          <input type="text" id="p-brain-classname" placeholder="e.g. FYBMS">
+          <label style="margin:6px 0 4px;">Partner's Division</label>
+          <input type="text" id="p-brain-division" placeholder="e.g. B">
+          <label style="margin:6px 0 4px;">Partner's Roll No.</label>
+          <input type="text" id="p-brain-roll" placeholder="e.g. 45">
+          <label style="margin:6px 0 4px;">Partner's Mobile Number</label>
+          <input type="tel" id="p-brain-mobile" placeholder="10-digit mobile number">
+        </div>
+      </div>
+
+      <div class="event" data-event="eco">
+        <div class="event-head" onclick="rowClick('eco', event)">
+          <input type="checkbox" id="chk-eco" onchange="onEventChange('eco')">
+          <div class="badge">🌱</div>
+          <div class="event-info">
+            <div class="event-title">Eco-Innovate — Eco-Friendly Product Challenge</div>
+            <div class="event-sub">Individual · ₹20/person</div>
+            <div class="event-meta">12:00–1:00 PM · SFC Auditorium – PS-406</div>
+          </div>
+          <div class="event-fee-tag">₹20</div>
+        </div>
+      </div>
+
+      <div class="event" data-event="ad">
+        <div class="event-head" onclick="rowClick('ad', event)">
+          <input type="checkbox" id="chk-ad" onchange="onEventChange('ad')">
+          <div class="badge">🎬</div>
+          <div class="event-info">
+            <div class="event-title">AdVenture — Ad-Making Competition</div>
+            <div class="event-sub">Team of 3 to 5 · ₹20/person</div>
+            <div class="event-meta">1:00–2:00 PM · SFC Auditorium – PS-406</div>
+          </div>
+          <div class="event-fee-tag" id="fee-ad">₹60</div>
+        </div>
+        <div class="partner-box">
+          <label style="margin:6px 0 4px;">Team Size (3 to 5, including you)</label>
+          <input type="number" id="ad-team-size" min="3" max="5" value="3" oninput="onAdTeamSizeChange()">
+          <div id="ad-partners-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h2>🧾 Fee Summary</h2>
+      <div id="sumLines"></div>
+      <div class="sum-total"><span>Total Payable</span><span class="amt" id="grandTotal">₹0</span></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="secondary" onclick="goToPage(1)">← Back</button>
+      <button class="primary" id="toPayBtn" onclick="goToPage3()">Continue to Payment →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: PAYMENT -->
+  <div class="page" id="page3" style="display:none;">
+    <div class="card pay-card">
+      <h2 style="justify-content:center;">🎉 Confirm &amp; Pay</h2>
+      <div class="modal-amt" id="modalAmt">₹0</div>
+      <div class="modal-sub">Total for your selected events</div>
+
+      <div class="breakdown" id="modalBreakdown"></div>
+
+      <div id="qrcode"></div>
+      <div class="payee">Paying <b>Rohit Bala</b><br>UPI ID: rohitbala102006-1@okhdfcbank</div>
+
+      <a href="#" class="upi-btn" id="upiBtn" target="_blank" rel="noopener">📱 Pay with GPay / PhonePe / Paytm</a>
+      <div class="divider">On mobile this opens your UPI app with the amount filled in — just enter your PIN.<br>On a laptop, scan the QR above with any UPI app.</div>
+
+      <div class="confirm-note">Once you've paid, send your entry to each event head:</div>
+      <div class="send-list" id="sendList"></div>
+
+      <button class="main-email-btn" onclick="sendEmail()" id="emBtn">✉️ Also email the full summary to organizer</button>
+    </div>
+    <div class="btn-row">
+      <button class="secondary" onclick="goToPage(2)">← Back</button>
+    </div>
+  </div>
+
+  <footer>Registration fee is non-refundable. Fill your details accurately before paying.</footer>
+</div>
+
+<script>
+const events = {
+  pitch: {name:"Pitch Arena (Retail Shark Tank)", fee:40, team:true},
+  brain: {name:"Brain Link (Live Quiz)", fee:40, team:true},
+  eco:   {name:"Eco-Innovate (Eco-Friendly Product Challenge)", fee:20, team:false},
+  ad:    {name:"AdVenture (Ad-Making Competition)", fee:60, team:true, variable:true}
+};
+
+const EVENT_CONTACT = {
+  pitch: {number:"919321763011", label:"Pitch Arena Head"},
+  brain: {number:"919152839952", label:"Brain Link Head (Akash)"},
+  eco:   {number:"919076349401", label:"Eco-Innovate Head"},
+  ad:    {number:"919321765548", label:"AdVenture Head"}
+};
+const MAIN_CONTACT = {number:"918080684588", label:"Overall (Rohit Bala)"};
+
+const ORGANIZER_EMAIL = "sagarchaudarysagar02@gmail.com";
+const UPI_ID = "rohitbala102006-1@okhdfcbank";
+const UPI_PAYEE = "Rohit Bala";
+
+const SHEET_FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLSf3FmohZpnZxlBOZYMmSw_WWyr9xJf23Nw4sR59a5crbrEgUA/viewform?usp=pp_url";
+const SHEET_ENTRY = {
+  name: "entry.228696232",
+  className: "entry.1123368453",
+  division: "entry.256611284",
+  roll: "entry.1808047951",
+  mobile: "entry.14493689",
+  email: "entry.111846897",
+  event: "entry.34195246",
+  amount: "entry.1337297509",
+  partnerName: "entry.21768034",
+  partnerDetails: "entry.1712583377"
+};
+
+function buildSheetUrl(s, key){
+  const l = s.lines.find(x=>x.key===key);
+  const params = new URLSearchParams();
+  params.set(SHEET_ENTRY.name, s.name);
+  params.set(SHEET_ENTRY.className, s.className);
+  params.set(SHEET_ENTRY.division, s.division);
+  params.set(SHEET_ENTRY.roll, s.roll);
+  params.set(SHEET_ENTRY.mobile, s.mobile);
+  params.set(SHEET_ENTRY.email, s.email);
+  params.set(SHEET_ENTRY.event, l.name);
+  params.set(SHEET_ENTRY.amount, l.sub);
+  const partners = s.partners[key];
+  if(partners && partners.length){
+    params.set(SHEET_ENTRY.partnerName, partners.map(p=>p.name).join(", "));
+    params.set(SHEET_ENTRY.partnerDetails, partners.map(p=>"Class "+p.className+", Div "+p.division+", Roll "+p.roll+", Mobile "+p.mobile).join(" | "));
+  } else {
+    params.set(SHEET_ENTRY.partnerName, "");
+    params.set(SHEET_ENTRY.partnerDetails, "");
+  }
+  return SHEET_FORM_BASE + "&" + params.toString();
+}
+
+// ---------- checkbox / row click handling (fixed: no double-toggle) ----------
+function rowClick(key, evt){
+  const chk = document.getElementById('chk-'+key);
+  if(evt.target !== chk){
+    chk.click(); // native click -> fires change -> onEventChange runs once
+  }
+}
+function onEventChange(key){
+  const chk = document.getElementById('chk-'+key);
+  document.querySelector('.event[data-event="'+key+'"]').classList.toggle('checked', chk.checked);
+  recalc();
+}
+
+function getAdTeamSize(){
+  let n = parseInt(document.getElementById('ad-team-size').value || "3", 10);
+  if(isNaN(n) || n<3) n=3;
+  if(n>5) n=5;
+  return n;
+}
+
+function onAdTeamSizeChange(){
+  const n = getAdTeamSize();
+  document.getElementById('ad-team-size').value = n;
+  renderAdPartners(n);
+  recalc();
+}
+
+function renderAdPartners(n){
+  const container = document.getElementById('ad-partners-container');
+  const count = n - 1; // partner blocks needed besides yourself
+  // keep already-entered values for members that still exist
+  const existing = {};
+  for(let i=1;i<=5;i++){
+    const nameEl = document.getElementById('p-ad-name-'+i);
+    if(nameEl){
+      existing[i] = {
+        name: nameEl.value,
+        className: document.getElementById('p-ad-classname-'+i).value,
+        division: document.getElementById('p-ad-division-'+i).value,
+        roll: document.getElementById('p-ad-roll-'+i).value,
+        mobile: document.getElementById('p-ad-mobile-'+i).value
+      };
+    }
+  }
+  let html = '';
+  for(let i=1;i<=count;i++){
+    const e = existing[i] || {name:'',className:'',division:'',roll:'',mobile:''};
+    html += '<div class="ptitle" style="margin-top:14px;">👥 Team Member '+(i+1)+'</div>'+
+      '<label style="margin:6px 0 4px;">Full Name</label>'+
+      '<input type="text" id="p-ad-name-'+i+'" placeholder="Full name" value="'+escAttr(e.name)+'">'+
+      '<label style="margin:6px 0 4px;">Class</label>'+
+      '<input type="text" id="p-ad-classname-'+i+'" placeholder="e.g. FYBMS" value="'+escAttr(e.className)+'">'+
+      '<label style="margin:6px 0 4px;">Division</label>'+
+      '<input type="text" id="p-ad-division-'+i+'" placeholder="e.g. B" value="'+escAttr(e.division)+'">'+
+      '<label style="margin:6px 0 4px;">Roll No.</label>'+
+      '<input type="text" id="p-ad-roll-'+i+'" placeholder="e.g. 45" value="'+escAttr(e.roll)+'">'+
+      '<label style="margin:6px 0 4px;">Mobile Number</label>'+
+      '<input type="tel" id="p-ad-mobile-'+i+'" placeholder="10-digit mobile number" value="'+escAttr(e.mobile)+'">';
+  }
+  container.innerHTML = html;
+  document.getElementById('fee-ad').textContent = '₹'+(n*20);
+}
+function escAttr(v){
+  return String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+function getEventFee(key){
+  if(key==='ad') return getAdTeamSize()*20;
+  return events[key].fee;
+}
+
+function recalc(){
+  let total = 0;
+  let lines = [];
+  Object.keys(events).forEach(key=>{
+    const chk = document.getElementById('chk-'+key);
+    if(chk.checked){
+      const fee = getEventFee(key);
+      total += fee;
+      lines.push({key, name:events[key].name, sub:fee});
+    }
+  });
+  document.getElementById('grandTotal').textContent = '₹'+total;
+  const sumLines = document.getElementById('sumLines');
+  sumLines.innerHTML = lines.length
+    ? lines.map(l=>'<div class="sum-line"><span>'+l.name+'</span><span>₹'+l.sub+'</span></div>').join('')
+    : '<div class="sum-line">No events selected yet</div>';
+  document.getElementById('toPayBtn').disabled = total===0;
+  return {total, lines};
+}
+
+function showError(msg){
+  const box = document.getElementById('errBox');
+  box.textContent = msg;
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function hideError(){ document.getElementById('errBox').style.display='none'; }
+
+let lastSummary = null;
+
+function goToPage(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('page'+i).style.display = (i===n) ? 'block' : 'none';
+    const tab = document.getElementById('tab'+i);
+    tab.classList.remove('active','done');
+    if(i===n) tab.classList.add('active');
+    else if(i<n) tab.classList.add('done');
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goToPage2(){
+  hideError();
+  const name = document.getElementById('leaderName').value.trim();
+  const className = document.getElementById('leaderClassName').value.trim();
+  const division = document.getElementById('leaderDivision').value.trim();
+  const roll = document.getElementById('leaderRoll').value.trim();
+  const mobile = document.getElementById('leaderMobile').value.trim();
+  const email = document.getElementById('leaderEmail').value.trim();
+
+  if(!name || !className || !division || !roll || !mobile || !email){
+    showError("Please fill in all your details before proceeding.");
+    return;
+  }
+  if(!/^\d{10}$/.test(mobile)){
+    showError("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+  goToPage(2);
+}
+
+function goToPage3(){
+  hideError();
+  const {total, lines} = recalc();
+  if(total===0){
+    showError("Please select at least one event.");
+    return;
+  }
+
+  const partners = {};
+
+  // Single-partner team events (Pitch Arena, Brain Link)
+  for(const key of ['pitch','brain']){
+    const chk = document.getElementById('chk-'+key);
+    if(!chk.checked) continue;
+    const pn = document.getElementById('p-'+key+'-name').value.trim();
+    const pcn = document.getElementById('p-'+key+'-classname').value.trim();
+    const pdv = document.getElementById('p-'+key+'-division').value.trim();
+    const prl = document.getElementById('p-'+key+'-roll').value.trim();
+    const pm = document.getElementById('p-'+key+'-mobile').value.trim();
+    if(!pn || !pcn || !pdv || !prl || !pm){
+      showError("Please enter your partner's details for " + events[key].name + ".");
+      return;
+    }
+    if(!/^\d{10}$/.test(pm)){
+      showError("Please enter a valid 10-digit mobile number for your partner in " + events[key].name + ".");
+      return;
+    }
+    partners[key] = [{name:pn, className:pcn, division:pdv, roll:prl, mobile:pm}];
+  }
+
+  // Variable-team event (AdVenture: 3 to 5)
+  if(document.getElementById('chk-ad').checked){
+    const n = getAdTeamSize();
+    const list = [];
+    for(let i=1;i<=n-1;i++){
+      const pn = document.getElementById('p-ad-name-'+i).value.trim();
+      const pcn = document.getElementById('p-ad-classname-'+i).value.trim();
+      const pdv = document.getElementById('p-ad-division-'+i).value.trim();
+      const prl = document.getElementById('p-ad-roll-'+i).value.trim();
+      const pm = document.getElementById('p-ad-mobile-'+i).value.trim();
+      if(!pn || !pcn || !pdv || !prl || !pm){
+        showError("Please enter details for all " + n + " team members in AdVenture.");
+        return;
+      }
+      if(!/^\d{10}$/.test(pm)){
+        showError("Please enter a valid 10-digit mobile number for every AdVenture team member.");
+        return;
+      }
+      list.push({name:pn, className:pcn, division:pdv, roll:prl, mobile:pm});
+    }
+    partners['ad'] = list;
+  }
+
+  const name = document.getElementById('leaderName').value.trim();
+  const className = document.getElementById('leaderClassName').value.trim();
+  const division = document.getElementById('leaderDivision').value.trim();
+  const roll = document.getElementById('leaderRoll').value.trim();
+  const mobile = document.getElementById('leaderMobile').value.trim();
+  const email = document.getElementById('leaderEmail').value.trim();
+
+  lastSummary = {name, className, division, roll, mobile, email, lines, total, partners};
+  renderPaymentPage(lastSummary);
+  goToPage(3);
+}
+
+function renderPaymentPage(s){
+  document.getElementById('modalAmt').textContent = '₹'+s.total;
+  document.getElementById('modalBreakdown').innerHTML =
+    s.lines.map(l=>'<div><span>'+l.name+'</span><span>₹'+l.sub+'</span></div>').join('')
+    + '<div style="font-weight:800;border-top:1px solid #ddd;margin-top:6px;padding-top:6px;"><span>Total</span><span>₹'+s.total+'</span></div>';
+
+  const upiLink = "upi://pay?pa="+UPI_ID+"&pn="+encodeURIComponent(UPI_PAYEE)+"&am="+s.total+"&cu=INR&tn="+encodeURIComponent("RetailUtsav2027 Registration - "+s.name);
+  document.getElementById('upiBtn').href = upiLink;
+
+  const qrBox = document.getElementById('qrcode');
+  qrBox.innerHTML = '';
+  if(window.QRCode){
+    new QRCode(qrBox, {text: upiLink, width:170, height:170, colorDark:"#000000", colorLight:"#ffffff"});
+  }
+
+  const sendList = document.getElementById('sendList');
+  sendList.innerHTML = '';
+  s.lines.forEach(l=>{
+    const contact = EVENT_CONTACT[l.key];
+    const row = document.createElement('div');
+    row.className = 'send-row';
+    row.innerHTML = '<div><div class="srname">'+l.name+'</div><div class="sramt">to '+contact.label+' · ₹'+l.sub+'</div></div>'+
+      '<button id="send-'+l.key+'" onclick="sendEventWhatsApp(\''+l.key+'\')">💬 Send</button>';
+    sendList.appendChild(row);
+  });
+
+  document.getElementById('emBtn').classList.remove('done');
+  document.getElementById('emBtn').textContent = '✉️ Also email the full summary to organizer';
+}
+
+function buildEventMessage(s, key){
+  const l = s.lines.find(x=>x.key===key);
+  const partners = s.partners[key];
+  let msg = "RETAILUTSAV 2027 - Registration (" + l.name + ")\n\n";
+  msg += "Name: "+s.name+"\n";
+  msg += "Class: "+s.className+"\n";
+  msg += "Division: "+s.division+"\n";
+  msg += "Roll No: "+s.roll+"\n";
+  msg += "Mobile: "+s.mobile+"\n";
+  msg += "Email: "+s.email+"\n";
+  if(partners && partners.length){
+    partners.forEach((p,idx)=>{
+      msg += "\nTeam Member "+(idx+2)+" Name: "+p.name+"\n";
+      msg += "Team Member "+(idx+2)+" Class: "+p.className+"\n";
+      msg += "Team Member "+(idx+2)+" Division: "+p.division+"\n";
+      msg += "Team Member "+(idx+2)+" Roll No: "+p.roll+"\n";
+      msg += "Team Member "+(idx+2)+" Mobile: "+p.mobile+"\n";
+    });
+  }
+  msg += "\nEvent Fee: ₹"+l.sub+"\n";
+  msg += "Paid via UPI to "+UPI_PAYEE+" ("+UPI_ID+") — Total group payment ₹"+s.total+" covering all events registered.";
+  return msg;
+}
+
+function buildFullMessage(s){
+  let msg = "RETAILUTSAV 2027 - Full Registration Summary\n\n";
+  msg += "Name: "+s.name+"\n";
+  msg += "Class: "+s.className+"\n";
+  msg += "Division: "+s.division+"\n";
+  msg += "Roll No: "+s.roll+"\n";
+  msg += "Mobile: "+s.mobile+"\n";
+  msg += "Email: "+s.email+"\n";
+  Object.keys(s.partners).forEach(key=>{
+    const list = s.partners[key];
+    list.forEach((p,idx)=>{
+      msg += "\n"+events[key].name+" Team Member "+(idx+2)+": "+p.name+" (Class "+p.className+", Div "+p.division+", Roll "+p.roll+", Mobile "+p.mobile+")\n";
+    });
+  });
+  msg += "\nEvents Registered:\n";
+  s.lines.forEach(l=>{ msg += "- "+l.name+": ₹"+l.sub+"\n"; });
+  msg += "\nTOTAL PAID: ₹"+s.total+"\n";
+  msg += "Paid via UPI to "+UPI_PAYEE+" ("+UPI_ID+")";
+  return msg;
+}
+
+function sendEventWhatsApp(key){
+  if(!lastSummary) return;
+  const msg = encodeURIComponent(buildEventMessage(lastSummary, key));
+  const contact = EVENT_CONTACT[key];
+  window.open("https://wa.me/"+contact.number+"?text="+msg, "_blank");
+  const btn = document.getElementById('send-'+key);
+  btn.classList.add('done');
+  btn.textContent = "✅ Sent";
+
+  window.open("https://wa.me/"+MAIN_CONTACT.number+"?text="+msg, "_blank");
+  window.open(buildSheetUrl(lastSummary, key), "_blank");
+}
+
+function sendEmail(){
+  if(!lastSummary) return;
+  const subject = encodeURIComponent("RetailUtsav 2027 Registration - "+lastSummary.name);
+  const body = encodeURIComponent(buildFullMessage(lastSummary));
+  window.location.href = "mailto:"+ORGANIZER_EMAIL+"?subject="+subject+"&body="+body;
+  const btn = document.getElementById('emBtn');
+  btn.classList.add('done');
+  btn.textContent = "✅ Sent";
+}
+
+renderAdPartners(3);
+recalc();
+</script>
+
+</body>
+</html>
